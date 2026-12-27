@@ -7,11 +7,9 @@
 }
 
 :root {
-  /* 主視覺色系 */
   --primary: #6320EE;
   --accent: #FB8B24;
 
-  /* 早期瀏覽器輔助色：灰、白、黑、紅 */
   --retro-gray: #d8d6dc;
   --retro-gray-dark: #4a4752;
   --retro-white: #f7f6fa;
@@ -29,7 +27,6 @@
   --radius-sm: 6px;
   --border-w: 4px;
 
-  /* 純 CSS SVG 噪點紋理 */
   --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
 }
 
@@ -45,13 +42,14 @@ body {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 24px 16px 36px;
   font-family: "jf-openhuninn", system-ui, -apple-system, "Noto Sans TC", sans-serif;
   color: var(--text);
   background: #230a63 url("./bg-character.png") center / cover fixed no-repeat;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 
 body::before {
@@ -114,22 +112,29 @@ body::before {
 }
 
 .ctrl-btn {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
   background: var(--retro-gray);
   color: var(--retro-black);
   border: 2px solid var(--retro-black);
   border-radius: 3px;
-  font-size: 0.72rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
   line-height: 1;
+  padding: 0;
   box-shadow: inset 1px 1px 0 var(--retro-white);
 }
 
 .ctrl-btn.close {
   background: var(--retro-red);
   color: var(--retro-white);
+}
+
+.lb-close-x {
+  cursor: pointer;
 }
 
 /* 頁籤列 */
@@ -290,6 +295,7 @@ body::before {
 }
 
 .speech-box {
+  position: relative;
   min-width: 0;
   border: var(--border-w) solid var(--accent);
   border-radius: var(--radius-md);
@@ -463,11 +469,50 @@ body::before {
   box-shadow: 2px 2px 0 var(--accent);
 }
 
-/* ===== 輪播作品集（單張切換 + 正方形框 + 最長邊貼齊） ===== */
-.gallery-header .section-title {
-  margin: 0;
+/* ===== 早期電腦資料夾清單 ===== */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
 }
 
+.folder-item {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 10px;
+  border: 3px solid var(--retro-black);
+  border-radius: var(--radius-sm);
+  background: var(--retro-gray);
+  color: var(--retro-black);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: inset 2px 2px 0 var(--retro-white), 3px 3px 0 var(--accent);
+  transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.folder-item:hover {
+  background: var(--accent);
+  color: var(--retro-white);
+  transform: translateY(-2px);
+}
+
+.folder-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.folder-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* ===== 輪播元件 ===== */
 .carousel-counter {
   flex-shrink: 0;
   font-size: 0.84rem;
@@ -491,7 +536,7 @@ body::before {
 
 .carousel-viewport {
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 360px);
   aspect-ratio: 1 / 1;
   flex: 0 1 auto;
   min-width: 0;
@@ -586,70 +631,91 @@ body::before {
   color: var(--retro-gray-dark);
 }
 
-.status-red {
-  color: var(--retro-red);
-  margin-left: auto;
-}
 
-/* ===== 燈箱 ===== */
+/* ===== 資料夾彈窗（含視窗標籤與叉叉） ===== */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(22, 20, 28, 0.9);
+  background: rgba(22, 20, 28, 0.86);
+  backdrop-filter: blur(3px);
   display: none;
   place-items: center;
-  padding: 20px;
+  padding: 18px;
 }
 
 .lightbox.open {
   display: grid;
 }
 
-.lightbox-inner {
-  position: relative;
-  max-width: min(94vw, 920px);
-  max-height: 90vh;
+.lightbox-window {
+  width: min(94vw, 560px);
+  max-height: 92vh;
   border: var(--border-w) solid var(--accent);
   border-radius: var(--radius-md);
-  background: var(--noise-svg), rgba(99, 32, 238, 0.88);
-  backdrop-filter: blur(6px);
-  padding: 14px;
+  background: var(--retro-gray);
+  background-image: var(--noise-svg);
+  color: var(--retro-black);
+  overflow: hidden;
   display: grid;
-  gap: 10px;
-  justify-items: center;
-  box-shadow: 6px 6px 0 var(--retro-black);
+  grid-template-rows: auto auto 1fr auto;
+  box-shadow:
+    inset 2px 2px 0 var(--retro-white),
+    inset -2px -2px 0 var(--retro-gray-dark),
+    8px 8px 0 var(--retro-black);
 }
 
-.lightbox-inner img {
-  max-width: 100%;
-  max-height: 74vh;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
-  display: block;
-}
-
-.lightbox-bar {
-  width: 100%;
+.lb-tab-strip {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.9rem;
-  color: var(--muted);
+  padding: 7px 12px 0;
+  background: var(--retro-gray);
+  border-bottom: 3px solid var(--accent);
+}
+
+.lb-tab {
+  border: 2px solid var(--retro-black);
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--primary);
+  color: var(--retro-white);
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.lb-body {
+  padding: 16px;
+  background: var(--noise-svg), rgba(22, 20, 28, 0.72);
+  overflow-y: auto;
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--retro-gray);
+  border-top: 3px solid var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--retro-black);
 }
 
 .lb-btn {
   border: 2px solid var(--retro-black);
   border-radius: var(--radius-sm);
-  background: var(--retro-gray);
+  background: var(--retro-white);
   color: var(--retro-black);
   font-family: inherit;
   font-weight: 700;
-  padding: 6px 12px;
+  padding: 5px 12px;
   cursor: pointer;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  box-shadow: 2px 2px 0 var(--accent);
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -693,17 +759,20 @@ body::before {
     justify-items: center;
   }
   .bar-ico {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
   .bento {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .carousel {
     gap: 8px;
   }
   .carousel-viewport {
-    width: min(100%, 240px);
+    width: min(100%, 250px);
   }
   .nav-btn {
     width: 36px;
