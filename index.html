@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DURIANN我</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="browser-window">
+    <!-- 視窗標題列 -->
+    <div class="title-bar">
+      <div class="title-left">
+        <span aria-hidden="true">▣</span>
+        <span class="win-title">DURIANN我 — Retro Browser</span>
+      </div>
+      <div class="win-controls" aria-hidden="true">
+        <span class="ctrl-btn">_</span>
+        <span class="ctrl-btn">□</span>
+        <span class="ctrl-btn close">×</span>
+      </div>
+    </div>
+
+    <!-- 頂部頁籤列（獨立分頁切換） -->
+    <header class="tab-bar" role="tablist" aria-label="瀏覽器頁籤">
+      <button class="tab-item active" type="button" role="tab" aria-selected="true" data-page="page-profile">
+        <span>📄</span> 個人介紹
+      </button>
+      <button class="tab-item" type="button" role="tab" aria-selected="false" data-page="page-art">
+        <span>🖼</span> 圖畫作品 (16)
+      </button>
+      <button class="tab-item" type="button" role="tab" aria-selected="false" data-page="page-prints">
+        <span>🖨</span> 印刷作品 (9)
+      </button>
+    </header>
+
+    <!-- 網址列 -->
+    <div class="address-bar">
+      <div class="nav-icons" aria-hidden="true">
+        <button class="addr-btn" type="button" tabindex="-1">←</button>
+        <button class="addr-btn" type="button" tabindex="-1">→</button>
+        <button class="addr-btn" type="button" tabindex="-1">↻</button>
+      </div>
+      <div class="url-label">Location:</div>
+      <div class="url-pill">
+        <span class="lock-dot" aria-hidden="true">●</span>
+        <span>https://duriann.retro/profile</span>
+      </div>
+      <span class="status-led" title="ACTIVE">LIVE</span>
+    </div>
+
+    <!-- 主內容區 -->
+    <div class="browser-body">
+      <!-- 分頁 1：個人介紹 -->
+      <div id="page-profile" class="tab-panel active" role="tabpanel">
+        <section class="profile-hero">
+          <div class="avatar-wrap">
+            <img class="avatar" src="./images/avatar.png" alt="頭像" />
+          </div>
+
+          <div class="speech-box">
+            <div class="speech-title">Duriann/ 榴槤</div>
+            <div class="speech-meta">中文 / 日文 ・ 塗鴉 / 日常</div>
+            <p class="speech-tagline">歡迎來到個人自介與作品視窗，點選上方頁籤切換不同分頁。</p>
+          </div>
+        </section>
+
+        <section class="social-bars" aria-label="社群連結">
+          <a class="link-bar" href="https://x.com/@Meiiya380652" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="bar-ico">
+                <img src="./images/icon-x.png" alt="X" />
+              </span>
+              X (Twitter) ── @Meiiya380652
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="link-bar" href="https://marshmallow-qa.com/m918gsos31n2dwd?t=H75IYL&utm_medium=url_text&utm_source=promotion" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="bar-ico">
+                <img src="./images/icon-marshmallow.png" alt="棉花糖" />
+              </span>
+              棉花糖 (Marshmallow) ── 匿名提問／閒聊箱
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </section>
+        
+        <section class="bento">
+          <article class="panel">
+            <div class="win-head">
+              <h2 class="section-title"><span class="head-ico">✎</span> ABOUT / 自我介紹</h2>
+            </div>
+            <p class="bio-text">可以叫我榴槤
+
+目前沈迷在萬家箱
+
+平時喜歡塗鴉、印奇怪ㄉ東西。
+舒適圈是小動物/人外，正比苦手。
+基本上什麼都吃比較隨心所欲一點。
+歡迎用棉花糖丟話題或感想給我，也可以在X找我玩。
+
+
+【可能會出現的內容】
+・萬家箱
+・塗鴉、草稿、各種wip
+・偶爾的日常碎念
+
+【互動方式】
+・追蹤 / 轉發 / 留言都歡迎
+・請勿未經授權轉載或商用</p>
+          </article>
+
+          <div class="right-col">
+            <article class="panel panel-light">
+              <div class="win-head">
+                <h2 class="section-title"><span class="head-ico">#</span> TAGS / 屬性與偏好</h2>
+              </div>
+              <div class="tag-list">
+                <span class="tag">家邁叫邁安捏</span>
+                <span class="tag">自我認同：豬肝</span><span class="tag">插畫</span>
+                <span class="tag">塗鴉</span>
+                <span class="tag">什麼都吃</span>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="win-head">
+                <h2 class="section-title"><span class="head-ico">!</span> NOTICE / 備註</h2>
+              </div>
+              <p class="bio-text">此為興趣帳號。
+                可能出現比較雜ㄉ東西。
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- 分頁 2：圖畫作品 (16張) -->
+      <div id="page-art" class="tab-panel" role="tabpanel">
+        <section class="panel">
+          <div class="win-head gallery-header">
+            <h2 class="section-title"><span class="head-ico">🖼</span> ILLUSTRATIONS / 圖畫作品 (<span id="art-count">0</span>)</h2>
+            <span class="carousel-counter" id="art-counter">1 / 16</span>
+          </div>
+
+          <div class="carousel">
+            <button class="nav-btn prev" id="art-prev" type="button" aria-label="上一張圖畫作品">‹</button>
+            <div class="carousel-viewport" id="art-viewport"></div>
+            <button class="nav-btn next" id="art-next" type="button" aria-label="下一張圖畫作品">›</button>
+          </div>
+
+          <div class="carousel-dots" id="art-dots" aria-label="圖畫作品頁碼"></div>
+        </section>
+      </div>
+
+      <!-- 分頁 3：印刷作品 (9張) -->
+      <div id="page-prints" class="tab-panel" role="tabpanel">
+        <section class="panel">
+          <div class="win-head gallery-header">
+            <h2 class="section-title"><span class="head-ico">🖨</span> PRINTS / 印刷作品 (<span id="print-count">0</span>)</h2>
+            <span class="carousel-counter" id="print-counter">1 / 9</span>
+          </div>
+
+          <div class="carousel">
+            <button class="nav-btn prev" id="print-prev" type="button" aria-label="上一張印刷作品">‹</button>
+            <div class="carousel-viewport" id="print-viewport"></div>
+            <button class="nav-btn next" id="print-next" type="button" aria-label="下一張印刷作品">›</button>
+          </div>
+
+          <div class="carousel-dots" id="print-dots" aria-label="印刷作品頁碼"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 底部狀態列 -->
+    <footer class="status-bar">
+      <span>Done</span>
+      <span class="status-sep">|</span>
+      <span>Encoding: UTF-8</span>
+      <span class="status-sep">|</span>
+      <span class="status-red">NO-COOKIE</span>
+    </footer>
+  </main>
+
+  <!-- 燈箱 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <div>
+          <button class="lb-btn" id="lb-prev" type="button">← 上一張</button>
+          <button class="lb-btn" id="lb-next" type="button">下一張 →</button>
+          <button class="lb-btn" id="lb-close" type="button">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARTWORKS = Array.from({ length: 16 }, (_, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      return { src: `./images/art-${num}.png` };
+    });
+
+    const PRINTS = Array.from({ length: 9 }, (_, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      return { src: `./images/print-${num}.png` };
+    });
+
+    const tabItems = Array.from(document.querySelectorAll(".tab-item"));
+    const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+
+    function switchPage(pageId) {
+      tabItems.forEach((tab) => {
+        const isActive = tab.dataset.page === pageId;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === pageId);
+      });
+    }
+
+    tabItems.forEach((tab) => {
+      tab.addEventListener("click", () => switchPage(tab.dataset.page));
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    let activeLightbox = null;
+
+    function createCarousel({ items, label, countId, counterId, viewportId, prevId, nextId, dotsId }) {
+      const countEl = document.getElementById(countId);
+      const counterEl = document.getElementById(counterId);
+      const viewport = document.getElementById(viewportId);
+      const dotsWrap = document.getElementById(dotsId);
+      let currentIndex = 0;
+
+      countEl.textContent = items.length;
+
+      viewport.innerHTML = "";
+      const artCard = document.createElement("button");
+      artCard.className = "art-card";
+      artCard.type = "button";
+
+      const cardImg = document.createElement("img");
+      cardImg.decoding = "async";
+      artCard.appendChild(cardImg);
+      viewport.appendChild(artCard);
+
+      dotsWrap.innerHTML = "";
+      const dots = items.map((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `跳至${label}第 ${index + 1} 張`);
+        dot.addEventListener("click", () => goTo(index));
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      function update() {
+        const item = items[currentIndex];
+        cardImg.src = item.src;
+        cardImg.alt = `${label} ${currentIndex + 1}`;
+        artCard.setAttribute("aria-label", `放大檢視${label}第 ${currentIndex + 1} 張`);
+        counterEl.textContent = `${currentIndex + 1} / ${items.length}`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+      }
+
+      function goTo(index) {
+        currentIndex = (index + items.length) % items.length;
+        update();
+      }
+
+      artCard.addEventListener("click", () => openLightbox(controller, currentIndex));
+      document.getElementById(prevId).addEventListener("click", () => goTo(currentIndex - 1));
+      document.getElementById(nextId).addEventListener("click", () => goTo(currentIndex + 1));
+
+      let startX = 0;
+      viewport.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 45) {
+          goTo(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      }, { passive: true });
+
+      const controller = {
+        items,
+        label,
+        getIndex: () => currentIndex,
+        setIndex: (i) => {
+          currentIndex = (i + items.length) % items.length;
+          update();
+        }
+      };
+
+      update();
+      return controller;
+    }
+
+    createCarousel({
+      items: ARTWORKS,
+      label: "圖畫作品",
+      countId: "art-count",
+      counterId: "art-counter",
+      viewportId: "art-viewport",
+      prevId: "art-prev",
+      nextId: "art-next",
+      dotsId: "art-dots"
+    });
+
+    createCarousel({
+      items: PRINTS,
+      label: "印刷作品",
+      countId: "print-count",
+      counterId: "print-counter",
+      viewportId: "print-viewport",
+      prevId: "print-prev",
+      nextId: "print-next",
+      dotsId: "print-dots"
+    });
+
+    function openLightbox(controller, index) {
+      activeLightbox = controller;
+      activeLightbox.setIndex(index);
+      const current = activeLightbox.getIndex();
+      lbImg.src = activeLightbox.items[current].src;
+      lbImg.alt = `${activeLightbox.label} ${current + 1}`;
+      lbCaption.textContent = `${activeLightbox.label} ・ ${current + 1} / ${activeLightbox.items.length}`;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      activeLightbox = null;
+    }
+
+    function stepLightbox(delta) {
+      if (!activeLightbox) return;
+      openLightbox(activeLightbox, activeLightbox.getIndex() + delta);
+    }
+
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lb-next").addEventListener("click", () => stepLightbox(1));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>

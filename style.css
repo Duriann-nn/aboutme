@@ -1,0 +1,713 @@
+@font-face {
+  font-family: "jf-openhuninn";
+  src: url("./jf-openhuninn-2.0.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 主視覺色系 */
+  --primary: #6320EE;
+  --accent: #FB8B24;
+
+  /* 早期瀏覽器輔助色：灰、白、黑、紅 */
+  --retro-gray: #d8d6dc;
+  --retro-gray-dark: #4a4752;
+  --retro-white: #f7f6fa;
+  --retro-black: #16141c;
+  --retro-red: #d92b3a;
+
+  --primary-dark: rgba(99, 32, 238, 0.56);
+  --primary-soft: rgba(99, 32, 238, 0.44);
+  --accent-soft: rgba(251, 139, 36, 0.65);
+  --text: #ffffff;
+  --muted: #f2eefc;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --border-w: 4px;
+
+  /* 純 CSS SVG 噪點紋理 */
+  --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px 36px;
+  font-family: "jf-openhuninn", system-ui, -apple-system, "Noto Sans TC", sans-serif;
+  color: var(--text);
+  background: #230a63 url("./bg-character.png") center / cover fixed no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--noise-svg), rgba(22, 20, 28, 0.34);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== 早期瀏覽器外殼 ===== */
+.browser-window {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 840px);
+  min-width: 0;
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--retro-gray);
+  background-image: var(--noise-svg);
+  color: var(--retro-black);
+  overflow: hidden;
+  box-shadow:
+    inset 2px 2px 0 var(--retro-white),
+    inset -2px -2px 0 var(--retro-gray-dark),
+    0 14px 34px rgba(22, 20, 28, 0.45);
+}
+
+.title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: linear-gradient(90deg, var(--primary) 0%, #4112ad 78%, var(--retro-gray-dark) 100%);
+  border-bottom: 3px solid var(--retro-black);
+  color: var(--retro-white);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.win-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-controls {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--retro-gray);
+  color: var(--retro-black);
+  border: 2px solid var(--retro-black);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  line-height: 1;
+  box-shadow: inset 1px 1px 0 var(--retro-white);
+}
+
+.ctrl-btn.close {
+  background: var(--retro-red);
+  color: var(--retro-white);
+}
+
+/* 頁籤列 */
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--retro-gray);
+  border-bottom: var(--border-w) solid var(--accent);
+  padding: 6px 8px 0;
+  gap: 6px;
+}
+
+.tab-item {
+  appearance: none;
+  border: 2px solid var(--retro-black);
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: #c3c0ca;
+  color: var(--retro-black);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset 1px 1px 0 var(--retro-white);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tab-item:hover {
+  background: var(--accent);
+  color: var(--retro-white);
+}
+
+.tab-item.active {
+  background: var(--primary);
+  color: var(--retro-white);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 網址列 */
+.address-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--retro-gray);
+  border-bottom: var(--border-w) solid var(--accent);
+}
+
+.nav-icons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.addr-btn {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--retro-black);
+  border-radius: 4px;
+  background: var(--retro-white);
+  color: var(--retro-black);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  box-shadow: inset -1px -1px 0 var(--retro-gray-dark);
+}
+
+.url-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--retro-gray-dark);
+  flex-shrink: 0;
+}
+
+.url-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--retro-black);
+  border-radius: 4px;
+  background: var(--retro-white);
+  color: var(--retro-black);
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  box-shadow: inset 2px 2px 0 rgba(22, 20, 28, 0.14);
+}
+
+.url-pill span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lock-dot {
+  color: var(--retro-red);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+.status-led {
+  flex-shrink: 0;
+  background: var(--retro-red);
+  color: var(--retro-white);
+  border: 2px solid var(--retro-black);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* 主內容區 */
+.browser-body {
+  position: relative;
+  padding: 18px 16px;
+  background: var(--noise-svg), rgba(22, 20, 28, 0.52);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: grid;
+  gap: 14px;
+}
+
+/* ===== 上半部：頭像 + 對話氣泡 ===== */
+.profile-hero {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.avatar-wrap {
+  width: 118px;
+  justify-self: center;
+}
+
+.avatar {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: var(--border-w) solid var(--accent);
+  background: var(--primary-dark);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 2px var(--retro-black);
+}
+
+.speech-box {
+  min-width: 0;
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--noise-svg), var(--primary-dark);
+  backdrop-filter: blur(4px);
+  padding: 14px 16px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25), 4px 4px 0 var(--retro-black);
+}
+
+.speech-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  color: var(--retro-white);
+}
+
+.speech-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.speech-tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* 社群連結橫幅 */
+.social-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.link-bar {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--noise-svg), rgba(22, 20, 28, 0.72);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.93rem;
+  box-shadow: 3px 3px 0 var(--retro-black);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.link-bar:hover {
+  background: var(--noise-svg), rgba(251, 139, 36, 0.88);
+  color: var(--retro-black);
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+.link-bar span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bar-ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ===== 中段 Bento ===== */
+.panel {
+  min-width: 0;
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--noise-svg), var(--primary-dark);
+  backdrop-filter: blur(4px);
+  padding: 15px 16px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2), 4px 4px 0 var(--retro-black);
+}
+
+.panel-light {
+  background: var(--noise-svg), var(--primary-soft);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.win-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--retro-white);
+}
+
+.head-ico {
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.bio-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.right-col {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 14px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  border: 2px solid var(--retro-black);
+  border-radius: var(--radius-sm);
+  background: var(--retro-white);
+  color: var(--retro-black);
+  padding: 4px 10px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
+/* ===== 輪播作品集（單張切換 + 正方形框 + 最長邊貼齊） ===== */
+.gallery-header .section-title {
+  margin: 0;
+}
+
+.carousel-counter {
+  flex-shrink: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--retro-white);
+  background: var(--retro-black);
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.carousel-viewport {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--accent);
+  background: var(--noise-svg), rgba(22, 20, 28, 0.52);
+  box-shadow: inset 2px 2px 0 var(--retro-black);
+}
+
+.art-card {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-btn {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--retro-black);
+  background: var(--retro-gray);
+  color: var(--retro-black);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 1px 1px 0 var(--retro-white), 3px 3px 0 var(--accent);
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: var(--retro-white);
+  transform: translateY(-1px);
+}
+
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 2px;
+  border: 2px solid var(--accent);
+  background: var(--retro-black);
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.dot.active {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+
+/* 底部狀態列 */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--retro-gray);
+  border-top: var(--border-w) solid var(--accent);
+  color: var(--retro-black);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-sep {
+  color: var(--retro-gray-dark);
+}
+
+.status-red {
+  color: var(--retro-red);
+  margin-left: auto;
+}
+
+/* ===== 燈箱 ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(22, 20, 28, 0.9);
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: grid;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: min(94vw, 920px);
+  max-height: 90vh;
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--noise-svg), rgba(99, 32, 238, 0.88);
+  backdrop-filter: blur(6px);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  box-shadow: 6px 6px 0 var(--retro-black);
+}
+
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.lb-btn {
+  border: 2px solid var(--retro-black);
+  border-radius: var(--radius-sm);
+  background: var(--retro-gray);
+  color: var(--retro-black);
+  font-family: inherit;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lb-btn:hover {
+  background: var(--accent);
+  color: var(--retro-white);
+}
+
+/* ===== 手機版自適應 ===== */
+@media (max-width: 640px) {
+  body {
+    padding: 12px 10px 24px;
+  }
+  .tab-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 6px 6px 0;
+    gap: 4px;
+  }
+  .tab-item {
+    border: 2px solid var(--retro-black);
+    border-bottom: 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    font-size: 0.72rem;
+    padding: 7px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .tab-item span {
+    flex-shrink: 0;
+  }
+  .url-label {
+    display: none;
+  }
+  .browser-body {
+    padding: 14px 12px 16px;
+  }
+  .profile-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .bar-ico {
+    width: 22px;
+    height: 22px;
+  }
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carousel {
+    gap: 8px;
+  }
+  .carousel-viewport {
+    width: min(100%, 240px);
+  }
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.35rem;
+  }
+}
